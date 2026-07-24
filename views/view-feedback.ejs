@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedback</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<h2 style="text-align:center; margin-top:20px;">
+    Customer Feedback List
+</h2>
+
+<table border="1" cellspacing="0" cellpadding="10"
+       style="width:90%; margin:20px auto; border-collapse:collapse;">
+
+    <tr style="background:#0d6efd; color:white;">
+        <th>Customer</th>
+        <th>Dish Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Email</th>
+        <th>Rating</th>
+        <th>Review</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    <% feedbacks.forEach(function(feedback){ %>
+
+    <tr>
+        <td><%= feedback.customerName %></td>
+        <td><%= feedback.dishName %></td>
+        <td><%= feedback.category %></td>
+        <td>₹ <%= feedback.price %></td>
+        <td><%= feedback.email %></td>
+        <td><%= feedback.rating %> ⭐</td>
+        <td><%= feedback.review %></td>
+
+        <td>
+            <a href="/edit-feedback/<%= feedback._id %>">Edit</a>
+        </td>
+
+        <td>
+            <a href="/delete-feedback/<%= feedback._id %>"
+               onclick="return confirm('Delete this feedback?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+
+    <% }) %>
+
+</table>
+
+</body>
+</html>

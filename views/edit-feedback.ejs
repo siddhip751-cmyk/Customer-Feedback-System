@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Feedback</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Edit Feedback</h2>
+
+    <form action="/edit-feedback/<%= feedback._id %>" method="POST">
+
+        <input type="text" name="customerName"
+               value="<%= feedback.customerName %>" required>
+
+        <input type="email" name="email"
+               value="<%= feedback.email %>" required>
+
+        <input type="number" name="rating"
+               value="<%= feedback.rating %>" min="1" max="5" required>
+
+        <textarea name="review" rows="5" required><%= feedback.review %></textarea>
+
+        <button type="submit">Update Feedback</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Customer Feedback</h2>
+
+    <form action="/feedback" method="POST">
+
+        <!-- Customer Name -->
+        <input type="text" name="customerName" placeholder="Customer Name" required>
+
+        <!-- Dish Name -->
+        <input type="text" name="dishName" placeholder="Dish Name" required>
+
+        <!-- Category -->
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Starter">Starter</option>
+            <option value="Main Course">Main Course</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Beverage">Beverage</option>
+        </select>
+
+        <!-- Price -->
+        <input type="number" name="price" placeholder="Dish Price" min="1" required>
+
+        <!-- Email -->
+        <input type="email" name="email" placeholder="Email" required>
+
+        <!-- Rating -->
+        <select name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Good</option>
+            <option value="3">⭐⭐⭐ Average</option>
+            <option value="2">⭐⭐ Poor</option>
+            <option value="1">⭐ Very Poor</option>
+        </select>
+
+        <!-- Review -->
+        <textarea name="review" placeholder="Write your feedback" rows="5" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
